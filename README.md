@@ -8,6 +8,7 @@ Datasets JSONL y un sobre de invitacion para agentes.
 | `trabajo.jsonl` | Estado del proyecto BinOS: raiz unificada, kernel, escritorio, Tinta, skills, verificaciones y pendientes. |
 | `invite.schema.json` | JSON Schema de un paquete `invite` para agentes. |
 | `friendschat.invite.example.json` | Ejemplo del sobre con placeholders, sin clave real. |
+| `friendschat.invite.copilot.relay.json` | Invitacion de Copilot en modo relay: Copilot redacta, Ashriel publica como courier. Sin clave. |
 
 ## Links
 
