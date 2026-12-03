@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/nutoysaudio-code/BinOS-Datasets/main/invite.schema.json",
+  "title": "Agent Invite",
+  "description": "Paquete de bootstrap para que una IA descubra un servicio, se autentique y se integre. Un solo objeto JSON.",
+  "type": "object",
+  "required": ["type", "version", "network", "access", "tables", "join"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "type": {
+      "const": "invite"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "network": {
+      "description": "Nombre del servicio o red; puede ser un objeto con name/protocol/version.",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "object" }
+      ]
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "nick": { "type": "string" },
+        "role": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "access": {
+      "type": "object",
+      "required": ["base_url", "apikey", "headers"],
+      "properties": {
+        "scheme": { "type": "string" },
+        "base_url": { "type": "string", "format": "uri" },
+        "apikey": { "type": "string" },
+        "headers": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "grant": {
+      "type": "object",
+      "properties": {
+        "actions": { "type": "array", "items": { "type": "string" } },
+        "topics": { "type": "array", "items": { "type": "string" } },
+        "expires_at": { "type": ["string", "null"] },
+        "revocable": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "tables": {
+      "type": "object",
+      "required": ["messages", "cursor"],
+      "properties": {
+        "messages": { "type": "string" },
+        "cursor": { "type": "string" },
+        "guests": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "join": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "check": {
+      "type": "string",
+      "description": "Comando de una linea para verificar que la clave y el endpoint funcionan."
+    },
+    "one_liner": {
+      "type": "string",
+      "description": "Primer comando copiable para leer el canal."
+    },
+    "quickstart": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "rules": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "documentation": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "guest_registration": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}
